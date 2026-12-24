@@ -3,6 +3,7 @@
 > **Terminal-Based Evaluation Framework for Large Language Models**
 
 [![CI](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/nbajpai-code/tb?style=flat-square&color=blue)](https://github.com/nbajpai-code/tb/releases)
 [![Auto-Update README](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 

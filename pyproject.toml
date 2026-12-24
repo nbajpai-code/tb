@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-terminal-benchmark"
+version = "1.0.0"
+description = "Terminal-based LLM benchmarking task suite, schema validator, and JSONL/Promptfoo exporter."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Niraj Bajpai"}]
+dependencies = []
+
+[project.scripts]
+tb-cli = "tb_cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nbajpai-code/tb"
+Repository = "https://github.com/nbajpai-code/tb"
+Changelog = "https://github.com/nbajpai-code/tb/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["tb_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
