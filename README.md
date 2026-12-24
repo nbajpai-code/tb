@@ -3,7 +3,6 @@
 > **Terminal-Based Evaluation Framework for Large Language Models**
 
 [![CI](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/nbajpai-code/tb?style=flat-square&color=blue)](https://github.com/nbajpai-code/tb/releases)
 [![Auto-Update README](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
@@ -22,11 +21,11 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 
 | Metric | Value |
 |--------|-------|
-| **Main Task Categories** | 6 |
-| **Individual Tasks** | 16 |
-| **Document Size** | 25.6 KB |
-| **Total Lines** | 531 |
-| **Last Updated** | 2026-12-24 17:58:32 UTC |
+| **Main Task Categories** | 7 |
+| **Individual Tasks** | 19 |
+| **Document Size** | 27.9 KB |
+| **Total Lines** | 584 |
+| **Last Updated** | 2026-12-24 22:13:01 UTC |
 
 ## 📋 Table of Contents
 
@@ -59,7 +58,7 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 
 ### Quickstart CLI (`tb_cli.py`)
 
-Parse, validate, or export all 16 benchmark tasks directly from the terminal (zero external dependencies):
+Parse, validate, or export all 19 benchmark tasks directly from the terminal (zero external dependencies):
 
 ```bash
 # List all tasks or filter by category
@@ -123,4 +122,4 @@ Licensed under the [MIT License](LICENSE).
 
 ---
 
-*This README is automatically updated by GitHub Actions. Last generated: 2026-12-24 17:58:32 UTC*
+*This README is automatically updated by GitHub Actions. Last generated: 2026-12-24 22:13:01 UTC*
