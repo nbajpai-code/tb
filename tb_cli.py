@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 from typing import List, Optional, Sequence
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 DEFAULT_TASKS_FILE = Path(__file__).resolve().parent / "LLM_Benchmarking_Tasks.md"
 
@@ -157,9 +157,10 @@ def main() -> None:
     p_list.add_argument("--category", default=None, help="Filter by category substring or number.")
 
     sub.add_parser("validate", help="Validate benchmark markdown schema.")
+    sub.add_parser("stats", help="Print task, category, and test-case counts as JSON.")
 
-    p_exp = sub.add_parser("export", help="Export tasks to JSONL or Promptfoo YAML.")
-    p_exp.add_argument("--format", choices=["jsonl", "promptfoo"], default="jsonl")
+    p_exp = sub.add_parser("export", help="Export tasks to JSONL, Promptfoo, DeepEval, or Inspect AI.")
+    p_exp.add_argument("--format", choices=["jsonl", "promptfoo", "deepeval", "inspect"], default="jsonl")
     p_exp.add_argument("--category", default=None, help="Filter by category substring or number.")
 
     args = parser.parse_args()
@@ -174,17 +175,28 @@ def main() -> None:
         categories = {t.category for t in tasks}
         total_cases = sum(len(t.test_cases) for t in tasks)
         print(f"VALID: {len(tasks)} tasks across {len(categories)} categories ({total_cases} test cases).")
+    elif args.command == "stats":
+        from tb_exporters import compute_stats
+
+        print(json.dumps(compute_stats(tasks), indent=2))
     elif args.command == "list":
         filtered = filter_tasks(tasks, args.category)
         for t in filtered:
             print(f"[{t.task_id}] ({t.category}) {t.title} — {len(t.test_cases)} test case(s)")
     elif args.command == "export":
         filtered = filter_tasks(tasks, args.category)
-        output = (
-            export_jsonl(filtered)
-            if args.format == "jsonl"
-            else export_promptfoo_yaml(filtered)
-        )
+        if args.format == "jsonl":
+            output = export_jsonl(filtered)
+        elif args.format == "promptfoo":
+            output = export_promptfoo_yaml(filtered)
+        elif args.format == "deepeval":
+            from tb_exporters import export_deepeval_json
+
+            output = export_deepeval_json(filtered)
+        else:
+            from tb_inspect import export_inspect_ai_samples
+
+            output = export_inspect_ai_samples(filtered)
         print(output)
 
 
