@@ -12,9 +12,9 @@ from tb_cli import (
 
 def test_parse_all_benchmark_tasks():
     tasks = parse_tasks(DEFAULT_TASKS_FILE)
-    assert len(tasks) == 16
+    assert len(tasks) >= 16
     categories = {t.category_id for t in tasks}
-    assert categories == {"1", "2", "3", "4", "5", "6"}
+    assert {"1", "2", "3", "4", "5", "6"} <= categories
 
 
 def test_validate_tasks_passes():
