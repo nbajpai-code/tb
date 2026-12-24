@@ -17,6 +17,8 @@ from pathlib import Path
 import re
 from typing import List, Optional, Sequence
 
+__version__ = "1.0.0"
+
 DEFAULT_TASKS_FILE = Path(__file__).resolve().parent / "LLM_Benchmarking_Tasks.md"
 
 _CATEGORY_RE = re.compile(r"^## (\d+)\s*-\s*(.+)$", re.MULTILINE)
@@ -147,6 +149,7 @@ def export_promptfoo_yaml(tasks: Sequence[BenchmarkTask]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Terminal LLM Benchmarking CLI (tb).")
+    parser.add_argument("--version", action="version", version=f"tb-cli {__version__}")
     parser.add_argument("--file", type=Path, default=DEFAULT_TASKS_FILE, help="Path to tasks markdown file.")
     sub = parser.add_subparsers(dest="command", required=True)
 
