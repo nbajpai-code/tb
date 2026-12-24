@@ -2,7 +2,9 @@
 
 > **Terminal-Based Evaluation Framework for Large Language Models**
 
+[![CI](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/ci.yml)
 [![Auto-Update README](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml/badge.svg)](https://github.com/nbajpai-code/tb/actions/workflows/update-readme.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 ## 📊 Overview
 
@@ -23,7 +25,7 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 | **Individual Tasks** | 16 |
 | **Document Size** | 25.6 KB |
 | **Total Lines** | 531 |
-| **Last Updated** | 2026-12-24 05:07:38 UTC |
+| **Last Updated** | 2026-12-24 17:57:11 UTC |
 
 ## 📋 Table of Contents
 
@@ -53,6 +55,25 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 ---
 
 ## 🚀 Getting Started
+
+### Quickstart CLI (`tb_cli.py`)
+
+Parse, validate, or export all 16 benchmark tasks directly from the terminal (zero external dependencies):
+
+```bash
+# List all tasks or filter by category
+python3 tb_cli.py list
+python3 tb_cli.py list --category reasoning
+
+# Validate task structure & test cases
+python3 tb_cli.py validate
+
+# Export tasks to JSONL or a ready-to-run Promptfoo YAML suite
+python3 tb_cli.py export --format jsonl > tasks.jsonl
+python3 tb_cli.py export --format promptfoo > promptfooconfig.yaml
+```
+
+> 📏 Pair these benchmarks with **[`evalFrameworks`](https://github.com/nbajpai-code/evalFrameworks)** (Promptfoo, DeepEval, RAGAS, Inspect AI starter kit) or **[`agenticSOC`](https://github.com/nbajpai-code/agenticSOC)** (multi-agent SOC eval suite).
 
 ### View the Full Documentation
 
@@ -93,12 +114,12 @@ These benchmarks are designed for:
 
 ## 📝 Contributing
 
-Contributions are welcome! If you have suggestions for additional benchmarking tasks or improvements to existing ones, please feel free to open an issue or submit a pull request.
+Contributions are welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for guidelines on adding new benchmarking tasks, test cases, or export targets.
 
 ## 📄 License
 
-This project is open source and available for use in LLM evaluation and research.
+Licensed under the [MIT License](LICENSE).
 
 ---
 
-*This README is automatically updated by GitHub Actions. Last generated: 2026-12-24 05:07:38 UTC*
+*This README is automatically updated by GitHub Actions. Last generated: 2026-12-24 17:57:11 UTC*
