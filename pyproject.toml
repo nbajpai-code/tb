@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-terminal-benchmark"
-version = "1.0.0"
+version = "1.1.0"
 description = "Terminal-based LLM benchmarking task suite, schema validator, and JSONL/Promptfoo exporter."
 readme = "README.md"
 license = {text = "MIT"}
@@ -21,7 +21,7 @@ Repository = "https://github.com/nbajpai-code/tb"
 Changelog = "https://github.com/nbajpai-code/tb/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
-py-modules = ["tb_cli"]
+py-modules = ["tb_cli", "tb_exporters", "tb_inspect"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

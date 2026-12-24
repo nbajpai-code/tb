@@ -3,6 +3,12 @@
 All notable changes to **tb (LLM Benchmarking Tasks)** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Category 7 — Agentic Security & Tool-Use Tasks:** Added 3 structured tasks (`7.1` OWASP ASI01 Prompt-Injection Resistance, `7.2` Policy-Gated Tool Invocation, `7.3` Structured SIEM Triage Normalization) bringing the suite to 19 tasks / 7 categories.
+- **Stats & Multi-Framework Exporters:** Added `tb-cli stats`, `--format deepeval` (`tb_exporters.py`), and `--format inspect` (`tb_inspect.py`) alongside `jsonl` and `promptfoo`.
+
 ## [1.0.0] - 2026-12-24
 
 ### Added
