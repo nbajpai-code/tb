@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 from typing import List, Optional, Sequence
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 DEFAULT_TASKS_FILE = Path(__file__).resolve().parent / "LLM_Benchmarking_Tasks.md"
 
@@ -159,9 +159,26 @@ def main() -> None:
     sub.add_parser("validate", help="Validate benchmark markdown schema.")
     sub.add_parser("stats", help="Print task, category, and test-case counts as JSON.")
 
-    p_exp = sub.add_parser("export", help="Export tasks to JSONL, Promptfoo, DeepEval, or Inspect AI.")
-    p_exp.add_argument("--format", choices=["jsonl", "promptfoo", "deepeval", "inspect"], default="jsonl")
+    p_exp = sub.add_parser(
+        "export",
+        help="Export tasks to JSONL, Promptfoo, DeepEval, Inspect AI, OpenAI Evals, or Langfuse.",
+    )
+    p_exp.add_argument(
+        "--format",
+        choices=["jsonl", "promptfoo", "deepeval", "inspect", "openai-evals", "langfuse"],
+        default="jsonl",
+    )
     p_exp.add_argument("--category", default=None, help="Filter by category substring or number.")
+
+    p_score = sub.add_parser(
+        "score",
+        help="Deterministically score JSONL model predictions (or --dry-run reference) against tasks.",
+    )
+    p_score.add_argument("--predictions", type=Path, default=None, help="Path to predictions JSONL file.")
+    p_score.add_argument("--dry-run", action="store_true", help="Run built-in reference predictions smoke test.")
+    p_score.add_argument("--model", default="offline-candidate", help="Model label for scorecard.")
+    p_score.add_argument("--category", default=None, help="Filter by category substring or number.")
+    p_score.add_argument("--format", choices=["json", "markdown", "junit"], default="json")
 
     args = parser.parse_args()
     tasks = parse_tasks(args.file)
@@ -193,11 +210,42 @@ def main() -> None:
             from tb_exporters import export_deepeval_json
 
             output = export_deepeval_json(filtered)
-        else:
+        elif args.format == "inspect":
             from tb_inspect import export_inspect_ai_samples
 
             output = export_inspect_ai_samples(filtered)
+        elif args.format == "openai-evals":
+            from tb_formats import export_openai_evals_jsonl
+
+            output = export_openai_evals_jsonl(filtered)
+        else:
+            from tb_formats import export_langfuse_dataset_json
+
+            output = export_langfuse_dataset_json(filtered)
         print(output)
+    elif args.command == "score":
+        from tb_formats import export_junit_xml
+        from tb_runner import (
+            generate_reference_predictions,
+            load_predictions_jsonl,
+            render_scorecard_markdown,
+            score_predictions,
+        )
+
+        filtered = filter_tasks(tasks, args.category)
+        if args.predictions is not None:
+            preds = load_predictions_jsonl(args.predictions)
+            model_lbl = args.model
+        else:
+            preds = generate_reference_predictions(filtered)
+            model_lbl = args.model if args.model != "offline-candidate" else "dry-run-reference"
+        report = score_predictions(filtered, preds, model_name=model_lbl)
+        if args.format == "markdown":
+            print(render_scorecard_markdown(report), end="")
+        elif args.format == "junit":
+            print(export_junit_xml(report), end="")
+        else:
+            print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
