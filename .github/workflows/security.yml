@@ -19,4 +19,4 @@ jobs:
           python-version: "3.11"
       - run: pip install ruff bandit
       - run: ruff check . --select E9,F63,F7,F82
-      - run: bandit -r tb_cli.py tb_exporters.py tb_inspect.py tb_formats.py -ll -q
+      - run: bandit -r tb_cli.py tb_exporters.py tb_inspect.py tb_runner.py tb_formats.py -ll -q

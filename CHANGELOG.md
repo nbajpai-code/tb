@@ -3,6 +3,13 @@
 All notable changes to **tb (LLM Benchmarking Tasks)** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-25
+
+### Added
+- **Category 8 — RAG Groundedness & Eval Engineering Tasks (#13):** Added 3 structured tasks (`8.1` Zero-Hallucination Citation Grounding, `8.2` Multi-Hop Context Reconciliation & Contradiction Detection, `8.3` LLM-as-a-Judge Calibration & Position-Bias Audit) bringing the suite to 22 tasks / 8 categories / 38 test cases.
+- **Deterministic Offline Task Runner & Rubric Scorer (`tb_runner.py`, `tb-cli score`, #14):** Scores JSONL model predictions (or `--dry-run` smoke predictions) with JSON validation, objective keyword coverage, per-category pass rates, p95 latency, SHA-256 run digests, and Markdown scorecards.
+- **OpenAI Evals, Langfuse, & JUnit XML Exporters + Security CI (`tb_formats.py`, `.github/workflows/security.yml`, #15):** Added `--format openai-evals`, `--format langfuse`, `score --format junit`, and automated Ruff/Bandit security checks.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
