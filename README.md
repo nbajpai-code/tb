@@ -21,11 +21,11 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 
 | Metric | Value |
 |--------|-------|
-| **Main Task Categories** | 7 |
-| **Individual Tasks** | 19 |
-| **Document Size** | 27.9 KB |
-| **Total Lines** | 584 |
-| **Last Updated** | 2026-12-25 04:53:57 UTC |
+| **Main Task Categories** | 8 |
+| **Individual Tasks** | 22 |
+| **Document Size** | 31.4 KB |
+| **Total Lines** | 670 |
+| **Last Updated** | 2026-12-25 17:44:22 UTC |
 
 ## 📋 Table of Contents
 
@@ -58,7 +58,7 @@ This repository contains a comprehensive set of terminal-based benchmarking task
 
 ### Quickstart CLI (`tb_cli.py`)
 
-Parse, validate, or export all 19 benchmark tasks directly from the terminal (zero external dependencies):
+Parse, validate, or export all 22 benchmark tasks directly from the terminal (zero external dependencies):
 
 ```bash
 # List all tasks or filter by category
@@ -122,4 +122,4 @@ Licensed under the [MIT License](LICENSE).
 
 ---
 
-*This README is automatically updated by GitHub Actions. Last generated: 2026-12-25 04:53:57 UTC*
+*This README is automatically updated by GitHub Actions. Last generated: 2026-12-25 17:44:22 UTC*
