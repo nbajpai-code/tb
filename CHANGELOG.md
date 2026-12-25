@@ -3,6 +3,12 @@
 All notable changes to **tb (LLM Benchmarking Tasks)** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-25
+
+### Added
+- **Elo Pairwise Model Leaderboard Engine (`tb_leaderboard.py`, #17):** Computes Elo ratings, win/loss/tie records, win-rate percentages, and canonical SHA-256 attestations from head-to-head benchmark matches.
+- **Unbiased Pass@k Estimator & Cost-Accuracy Pareto Frontier (`tb_pareto.py`, #18):** Exact unbiased `pass@k` estimator plus Pareto-optimal model identification vs. dominated alternatives.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added
