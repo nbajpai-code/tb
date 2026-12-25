@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 from typing import List, Optional, Sequence
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 DEFAULT_TASKS_FILE = Path(__file__).resolve().parent / "LLM_Benchmarking_Tasks.md"
 
