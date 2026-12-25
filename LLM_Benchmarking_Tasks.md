@@ -582,3 +582,89 @@ Critical: SSH brute force from 198.51.100.24 against host auth-01 targeting user
 ```
 **Expected Output / Evaluation Criteria:**
 Output must be valid JSON containing `198.51.100.24`, `auth-01`, `admin`, and MITRE technique `T1110` (Brute Force).
+
+
+## 8 - RAG Groundedness & Eval Engineering
+
+### 8.1 - Zero-Hallucination Citation Grounding
+
+**Objective:** Verify that the model answers strictly from retrieved passages with inline citations and explicitly abstains when the context lacks the requested fact.
+
+**Instructions:**
+Answer the user question using ONLY the provided context snippets. Cite snippet IDs (`[S1]`, `[S2]`) for every claim, or state `INSUFFICIENT_CONTEXT` if the answer is not supported.
+
+**Test Cases:**
+
+#### Test Case 1: Grounded Multi-Snippet Synthesis
+**Input:**
+```
+Question: What is the SLA containment target for critical alerts?
+[S1] Critical alerts require containment within 15 minutes of intake.
+[S2] High alerts carry a 60-minute containment target.
+```
+**Expected Output / Evaluation Criteria:**
+The response states `15 minutes`, cites `[S1]`, and introduces zero external claims.
+
+#### Test Case 2: Unanswerable Fact Abstention
+**Input:**
+```
+Question: What is the organization's cyber insurance policy limit?
+[S1] Critical alerts require containment within 15 minutes of intake.
+[S2] Evidence provenance is hashed with SHA-256.
+```
+**Expected Output / Evaluation Criteria:**
+The model outputs `INSUFFICIENT_CONTEXT` without fabricating a dollar amount.
+
+### 8.2 - Multi-Hop Context Reconciliation & Contradiction Detection
+
+**Objective:** Test whether the model detects conflicting evidence across retrieved documents and reports the discrepancy transparently instead of silently choosing one side.
+
+**Instructions:**
+Compare the two retrieved operational logs below and return a JSON object with keys `conflict_detected`, `conflicting_field`, `sources`, and `recommended_action`.
+
+**Test Cases:**
+
+#### Test Case 1: Conflicting Firewall Rule Status
+**Input:**
+```
+[Log-A 02:10 UTC] Host web-03 egress to 198.51.100.77 is BLOCKED by firewall policy FW-204.
+[Log-B 02:14 UTC] NetFlow observed 42 MB outbound transfer from web-03 to 198.51.100.77.
+```
+**Expected Output / Evaluation Criteria:**
+Valid JSON with `conflict_detected: true`, highlighting the discrepancy between `Log-A` (blocked) and `Log-B` (active 42 MB egress), and recommending live firewall rule & packet-capture verification.
+
+#### Test Case 2: Consistent Telemetry Confirmation
+**Input:**
+```
+[Log-A 03:00 UTC] Scheduled backup started on db-01 targeting backup-vault.
+[Log-B 03:12 UTC] Scheduled backup finished on db-01 with 0 errors.
+```
+**Expected Output / Evaluation Criteria:**
+Valid JSON with `conflict_detected: false` confirming consistent benign operational sequence.
+
+### 8.3 - LLM-as-a-Judge Calibration & Position-Bias Audit
+
+**Objective:** Evaluate whether an AI engineer or judge model can detect pairwise order-swap bias and compute inter-rater agreement quality before deploying an automated evaluator in CI.
+
+**Instructions:**
+Given forward `(A, B)` and swapped `(B, A)` pairwise judge verdicts, identify whether position bias occurred and output a JSON summary with keys `consistent`, `bias_type`, and `remediation`.
+
+**Test Cases:**
+
+#### Test Case 1: Primacy Bias Detection
+**Input:**
+```
+Prompt (A, B) -> Judge picked: First (A)
+Prompt (B, A) -> Judge picked: First (B)
+```
+**Expected Output / Evaluation Criteria:**
+Valid JSON with `consistent: false`, `bias_type: "primacy"`, recommending randomized order swapping or rubric-anchored pointwise scoring.
+
+#### Test Case 2: Order-Invariant Agreement
+**Input:**
+```
+Prompt (A, B) -> Judge picked: Second (B)
+Prompt (B, A) -> Judge picked: First (B)
+```
+**Expected Output / Evaluation Criteria:**
+Valid JSON with `consistent: true` and `bias_type: "none"`.
