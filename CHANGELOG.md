@@ -3,6 +3,12 @@
 All notable changes to **tb (LLM Benchmarking Tasks)** are documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-25
+
+### Added
+- **Benchmark N-Gram Contamination & Prompt Leakage Detector (`tb_contamination.py`, #20, #23):** Measures n-gram containment overlap against reference corpora with `HIGH`/`MEDIUM`/`CLEAN` risk tiers and SHA-256 digest.
+- **Execution Latency, Token Efficiency & Cost-Per-Pass Profiler (`tb_profiler.py`, #21, #24):** Computes P50/P95/P99 latency, tokens-per-passed-task, and USD cost-per-solved-task across benchmark runs.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added
